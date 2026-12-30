@@ -71,17 +71,14 @@ Chaque en-tête doit apparaître **une seule fois** : `Strict-Transport-Security
 
 ## À chaque nouvelle version
 
-Les fichiers viennent de la Release GitHub (dépôt privé `Odin-Yggdrasil/Gna`, donc inaccessible aux visiteurs : ils doivent être hébergés ici), sauf l'APK Android, compilé en local dans `clients/installateurs/` (`clients/app/scripts/build-android.sh`).
-
-1. Remplacer les fichiers de `telechargements/` :
+1. Récupérer les fichiers de la Release GitHub dans `clients/installateurs/` et les vérifier :
    ```bash
-   cd telechargements && rm -f gna-server_* gna-app_* Gna-*
-   gh release download v<version> -R Odin-Yggdrasil/Gna -p '*.deb' -p '*.exe' -p '*.AppImage' -p SHA256SUMS.txt
+   cd clients/installateurs
+   gh release download v<version> -R Odin-Yggdrasil/Gna --clobber
    sha256sum -c SHA256SUMS.txt && rm SHA256SUMS.txt
-   cp ../../clients/installateurs/Gna-<version>-android.apk .
    ```
-2. Régénérer les empreintes : `sha256sum gna-server_* gna-app_* Gna-* > SHA256SUMS`.
-3. Mettre à jour les noms, tailles et empreintes dans `index.html` (page Télécharger) et `docs.html` (sections « Vérifier un téléchargement » et « Installer l'application »).
+2. Construire l'archive : `./scripts/package-site.sh`. Les noms, tailles, empreintes et numéros de version des pages sont mis à jour automatiquement.
+3. Relire dans `index.html` l'accroche et la feuille de route, écrites à la main, puis installer l'archive sur le serveur web avec `installer.sh`.
 4. Si `style.css`, `script.js` ou `theme-init.js` ont changé, changer le numéro `?v=…` de leurs liens dans les trois pages (`index.html`, `docs.html`, `mentions-legales.html`). NPM met ces fichiers en cache (option « Cache Assets ») : sans nouveau numéro, les visiteurs garderaient l'ancienne version pendant quelques heures.
 
 ## À faire

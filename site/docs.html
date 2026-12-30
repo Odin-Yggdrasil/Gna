@@ -89,7 +89,7 @@
   <article class="doc">
 
     <header class="doc-head">
-      <p class="eyebrow">Documentation · <span data-version>v0.15.1</span></p>
+      <p class="eyebrow">Documentation · <span data-version>v0.15.4</span></p>
       <h1>Documentation de Gná</h1>
       <p class="lead">Installer, configurer et utiliser le bastion d'accès SSH, RDP et VNC.</p>
     </header>
@@ -97,7 +97,7 @@
     <!-- ================= DÉMARRER ================= -->
     <section id="presentation">
       <h2>Présentation <a class="anchor" href="#presentation">#</a></h2>
-      <p>Gná est un bastion d'accès multi-protocole. Les utilisateurs ouvrent leurs <strong>terminaux SSH</strong> et leurs <strong>bureaux RDP et VNC</strong> depuis le navigateur ou depuis l'application Gná (Windows, Linux, Android). Ils ne se connectent jamais directement aux machines.</p>
+      <p>Gná est un bastion d'accès multi-protocole. Les utilisateurs ouvrent leurs <strong>terminaux SSH</strong> et leurs <strong>bureaux RDP et VNC</strong> depuis le navigateur ou depuis l'application Gná (Windows, Linux). Ils ne se connectent jamais directement aux machines.</p>
       <ul>
         <li>Le navigateur ne parle qu'à Gná. C'est Gná qui ouvre les connexions vers les cibles et relaie le flux par WebSocket.</li>
         <li>Les identifiants des cibles (mots de passe, clés privées) sont chiffrés en base et ne sont jamais envoyés au navigateur.</li>
@@ -112,9 +112,9 @@
 
       <h3>Avec le paquet .deb <span class="badge">recommandé</span></h3>
       <div class="code">
-        <button class="copy" type="button" data-copy="sudo apt install ./gna-server_0.15.1_amd64.deb&#10;sudo -u gna gna user add admin --admin">Copier</button>
+        <button class="copy" type="button" data-copy="sudo apt install ./gna-server_0.15.4_amd64.deb&#10;sudo -u gna gna user add admin --admin">Copier</button>
 <pre><code><span class="c"># installe aussi PostgreSQL si besoin</span>
-sudo apt install ./gna-server_0.15.1_amd64.deb
+sudo apt install ./gna-server_0.15.4_amd64.deb
 sudo -u gna gna user add admin --admin</code></pre>
       </div>
       <p>Le fichier <code>gna-server_…</code> installe le paquet <code>gna</code>. Il crée l'utilisateur <code>gna</code>, la base et le service, puis démarre le service. Il crée aussi <code>/etc/gna/gna.env</code>, avec une clé maître neuve générée une seule fois. Une installation faite auparavant avec <code>install.sh</code> est reprise automatiquement.</p>
@@ -155,30 +155,22 @@ sudo -u gna gna user add admin --admin</code></pre>
       <div class="code">
         <button class="copy" type="button" data-copy="sha256sum -c --ignore-missing SHA256SUMS">Copier</button>
 <pre><code>sha256sum -c --ignore-missing SHA256SUMS
-<span class="c"># attendu : gna-server_0.15.1_amd64.deb: OK</span></code></pre>
+<span class="c"># attendu : gna-server_0.15.4_amd64.deb: OK</span></code></pre>
       </div>
       <table>
         <thead><tr><th>Fichier</th><th>SHA-256</th></tr></thead>
         <tbody>
           <!-- empreintes:debut -->
-          <tr><td><code>gna-server_0.15.1_amd64.deb</code></td><td><code>ff399dd2ea653483ecb7b0d1da3d430d3bb6cf9ea18437b7af7c18d4002bd15f</code></td></tr>
-          <tr><td><code>Gna-0.13.0-windows-setup.exe</code></td><td><code>4a56b5618873dd7815e7d4abbc761d96c0fe318a1594ae0a3a79f4f76f94184d</code></td></tr>
-          <tr><td><code>Gna-0.13.0-android.apk</code></td><td><code>0ab1abf5ee5b0d9a87c9ba416f6d6aa0cf281e5f8648ca85c31d0ff1e6f2cf32</code></td></tr>
-          <tr><td><code>gna-app_0.14.0_amd64.deb</code></td><td><code>18a1e1264b89f5dc9ce25b39cb48a77af611f772fb037c38fea4691b91796750</code></td></tr>
-          <tr><td><code>Gna-0.13.0-x86_64.AppImage</code></td><td><code>8f1571c41d0e6a1046cb140075ffc50d74b330e2382013c07a67b0307bacb076</code></td></tr>
+          <tr><td><code>gna-server_0.15.4_amd64.deb</code></td><td><code>d2bb14cc225e182a3d71d847c83fe7eda0fc28103d2d0a42fbb0a28ebdc160cd</code></td></tr>
+          <tr><td><code>Gna-0.15.4-windows-setup.exe</code></td><td><code>3de0b832d753214f9d299a8762727fd0d47cf4c6152e753c697a6609ac2d7ab2</code></td></tr>
+          <tr><td><code>gna-app_0.15.4_amd64.deb</code></td><td><code>30619635b03e67235e2f5898a51e45afed0df935bc71cc30db911e8e106791f1</code></td></tr>
+          <tr><td><code>Gna-0.15.4-x86_64.AppImage</code></td><td><code>26c46658f5c9ca3d48f434a196680e0b60d6fd15ad54337a7e0d62a325527a5f</code></td></tr>
           <!-- empreintes:fin -->
         </tbody>
       </table>
       <div class="callout callout-warn">
         <strong>Une empreinte ne protège que si elle vient d'une autre source que le fichier.</strong>
         Comparez-la avec celle publiée ici, sur une page servie en HTTPS, ou transmise par un autre canal.
-      </div>
-      <h3>Signature de l'application Android</h3>
-      <p>L'APK est signé par son auteur. Les mises à jour ne s'installent par-dessus l'ancienne version que si elles portent la même signature. Pour la vérifier (outil <code>apksigner</code> du SDK Android) :</p>
-      <div class="code">
-<pre><code>apksigner verify --print-certs Gna-0.13.0-android.apk
-<span class="c"># attendu : Signer #1 certificate SHA-256 digest:</span>
-<span class="c"># 5bad08d255cf0c8e01d38846dfdd7301fb580325429636572e7f4fc6f4c7dd26</span></code></pre>
       </div>
     </section>
 
@@ -236,9 +228,10 @@ sudo systemctl restart gna</code></pre>
         <thead><tr><th>Variable</th><th>Défaut</th><th>Rôle</th></tr></thead>
         <tbody>
           <tr><td><code>GNA_SESSION_TTL</code></td><td><code>12h</code></td><td>Durée maximale d'une session</td></tr>
-          <tr><td><code>GNA_IDLE_TIMEOUT</code></td><td><code>30m</code></td><td>Déconnexion après inactivité</td></tr>
+          <tr><td><code>GNA_IDLE_TIMEOUT</code></td><td><code>30m</code></td><td>Verrouillage de la session après inactivité (sauf « Rester connecté sur cet appareil »)</td></tr>
+          <tr><td><code>GNA_MFA_REMEMBER</code></td><td><code>4h</code></td><td>Le mot de passe seul déverrouille la session tant que le dernier code TOTP date de moins de cette durée (<code>off</code> : code à chaque fois)</td></tr>
           <tr><td><code>GNA_MAX_FAILURES</code></td><td><code>5</code></td><td>Échecs avant verrouillage du compte</td></tr>
-          <tr><td><code>GNA_LOCK_DURATION</code></td><td><code>15m</code></td><td>Durée du verrouillage</td></tr>
+          <tr><td><code>GNA_LOCK_DURATION</code></td><td><code>15m</code></td><td>Durée du verrouillage du compte</td></tr>
           <tr><td><code>GNA_ISSUER</code></td><td><code>Gná</code></td><td>Nom affiché dans l'application TOTP</td></tr>
         </tbody>
       </table>
@@ -404,6 +397,8 @@ openssl x509 -in /etc/xrdp/cert.pem -noout -fingerprint -sha256</code></pre>
         <li><strong>Machines</strong> ramène à la liste pour ouvrir une autre session sans fermer les autres. Depuis la liste, <strong>Sessions ouvertes</strong> ramène aux onglets.</li>
         <li>Chaque onglet a sa barre d'outils et ses panneaux (Fichiers, touches), avec son propre dossier SFTP.</li>
         <li>Un point de couleur indique l'état (connexion, connecté, déconnecté), et un <span class="t-rec">●</span> rouge que la session est enregistrée. <strong>✕</strong> ferme un onglet ; la déconnexion de Gná ferme tout.</li>
+        <li><strong>Verrouillage</strong> : après 30 min sans activité, Gná se verrouille et coupe les connexions aux machines. Votre mot de passe suffit pour reprendre si le dernier code TOTP date de moins de 4 h ; sinon, le code est aussi demandé. <strong>Reconnecter</strong> rouvre ensuite chaque session.</li>
+        <li><strong>Rester connecté sur cet appareil</strong> : cette case de l'écran de connexion évite le verrouillage sur ce poste, jusqu'à la fin de la session (12 h). À réserver à un poste personnel.</li>
       </ul>
     </section>
 
@@ -541,7 +536,7 @@ openssl x509 -in /etc/xrdp/cert.pem -noout -fingerprint -sha256</code></pre>
     <!-- ================= APPLICATION ================= -->
     <section id="application">
       <h2>Application Gná <a class="anchor" href="#application">#</a></h2>
-      <p>L'application (Windows, Linux, Android) affiche l'interface de votre serveur Gná dans sa propre fenêtre, avec le <strong>certificat du serveur épinglé</strong>.</p>
+      <p>L'application (Windows, Linux) affiche l'interface de votre serveur Gná dans sa propre fenêtre, avec le <strong>certificat du serveur épinglé</strong>.</p>
       <p>Les moteurs web intégrés aux applications refusent les certificats auto-signés. L'application démarre donc un <strong>relais local</strong> sur <code>127.0.0.1</code>, inaccessible depuis le réseau. La fenêtre charge l'interface à travers lui, et le relais transmet tout au serveur en HTTPS.</p>
       <div class="relay">
         <span>Fenêtre de l'app</span><i>HTTP local</i><span>Relais <code>127.0.0.1</code></span><i>HTTPS épinglé</i><span>Serveur Gná</span>
@@ -554,7 +549,7 @@ openssl x509 -in /etc/xrdp/cert.pem -noout -fingerprint -sha256</code></pre>
       </ul>
       <h3>Application Linux</h3>
       <ul>
-        <li>Le paquet s'appelle <code>gna-app</code>, pour ne pas le confondre avec le paquet serveur <code>gna</code> : <code>sudo apt install ./gna-app_0.14.0_amd64.deb</code></li>
+        <li>Le paquet s'appelle <code>gna-app</code>, pour ne pas le confondre avec le paquet serveur <code>gna</code> : <code>sudo apt install ./gna-app_0.15.4_amd64.deb</code></li>
         <li>Les fichiers téléchargés en SFTP et en RDP arrivent dans le dossier <strong>Téléchargements</strong>, sans écraser un fichier existant, avec un message de confirmation.</li>
         <li>Le relais local utilise un port stable : les réglages de la page sont conservés d'un lancement à l'autre.</li>
       </ul>
@@ -566,10 +561,9 @@ openssl x509 -in /etc/xrdp/cert.pem -noout -fingerprint -sha256</code></pre>
       <table>
         <thead><tr><th>Système</th><th>Fichier</th><th>Installation</th></tr></thead>
         <tbody>
-          <tr><td>Windows 10 / 11</td><td><code>Gna-0.13.0-windows-setup.exe</code></td><td>Lancez l'installeur. Il s'installe pour l'utilisateur courant, sans droits administrateur.</td></tr>
-          <tr><td>Linux (Debian, Ubuntu)</td><td><code>gna-app_0.14.0_amd64.deb</code></td><td><code>sudo apt install ./gna-app_0.14.0_amd64.deb</code></td></tr>
-          <tr><td>Linux (autres)</td><td><code>Gna-0.13.0-x86_64.AppImage</code></td><td><code>chmod +x Gna-*.AppImage</code>, puis ouvrez le fichier.</td></tr>
-          <tr><td>Android 7+</td><td><code>Gna-0.13.0-android.apk</code></td><td>Ouvrez le fichier sur le téléphone et autorisez l'installation d'applications inconnues pour ce navigateur ou ce gestionnaire de fichiers.</td></tr>
+          <tr><td>Windows 10 / 11</td><td><code>Gna-0.15.4-windows-setup.exe</code></td><td>Lancez l'installeur. Il s'installe pour l'utilisateur courant, sans droits administrateur.</td></tr>
+          <tr><td>Linux (Debian, Ubuntu)</td><td><code>gna-app_0.15.4_amd64.deb</code></td><td><code>sudo apt install ./gna-app_0.15.4_amd64.deb</code></td></tr>
+          <tr><td>Linux (autres)</td><td><code>Gna-0.15.4-x86_64.AppImage</code></td><td><code>chmod +x Gna-*.AppImage</code>, puis ouvrez le fichier.</td></tr>
         </tbody>
       </table>
       <div class="callout callout-warn">
@@ -578,8 +572,6 @@ openssl x509 -in /etc/xrdp/cert.pem -noout -fingerprint -sha256</code></pre>
       </div>
       <ul>
         <li><strong>Windows</strong> : WebView2 est installé automatiquement s'il manque, ce qui est rare sous Windows 10 et 11.</li>
-        <li><strong>Android</strong> : les fichiers téléchargés depuis Gná (SFTP, RDP) sont confiés au gestionnaire de téléchargements d'Android, dans le dossier « Download ».</li>
-        <li>Une fois l'application installée, désactivez de nouveau l'installation d'applications inconnues sur Android.</li>
       </ul>
     </section>
 
@@ -605,26 +597,11 @@ cd clients/app &amp;&amp; npm ci
       </div>
       <p>Résultat : <code>src-tauri/target/x86_64-pc-windows-gnu/release/bundle/nsis/Gná_&lt;version&gt;_x64-setup.exe</code>, un installeur en français, sans droits administrateur.</p>
 
-      <h3>Android, sur votre machine</h3>
-      <p>L'APK est compilé et signé en local. Il faut le JDK 17, le SDK Android en ligne de commande (<code>platform-tools</code>, <code>platforms;android-35</code>, <code>build-tools;35.0.0</code>, <code>ndk;27.0.12077973</code>) et les cibles Rust Android :</p>
-      <div class="code">
-<pre><code>rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
-cd clients/app &amp;&amp; npm ci
-<span class="c"># le mot de passe de la clé est demandé</span>
-GNA_KEYSTORE=~/chemin/gna-android.jks ./scripts/build-android.sh</code></pre>
-      </div>
-      <div class="callout callout-warn">
-        <strong>Conservez précieusement la clé <code>gna-android.jks</code>.</strong>
-        Sans elle, impossible de publier une mise à jour qui s'installe par-dessus l'ancienne version.
-      </div>
-      <p>Le script <code>scripts/android-patch.sh</code>, lancé automatiquement, n'autorise le HTTP en clair que vers <code>127.0.0.1</code>.</p>
-
       <h3>Publication (GitHub Actions)</h3>
-      <p>Le workflow <code>.github/workflows/release.yml</code> compile le serveur et les applications Linux et Windows, puis publie une Release avec leurs fichiers. L'APK Android y est ajouté ensuite.</p>
+      <p>Le workflow <code>.github/workflows/release.yml</code> compile le serveur et les applications Linux et Windows, puis publie une Release avec leurs fichiers.</p>
       <div class="code">
 <pre><code><span class="c"># après avoir mis à jour VERSION, clients/app/package.json et clients/app/src-tauri/tauri.conf.json</span>
-git tag v&lt;version&gt; &amp;&amp; git push origin v&lt;version&gt;
-gh release upload v&lt;version&gt; Gna-&lt;version&gt;-android.apk</code></pre>
+git tag v&lt;version&gt; &amp;&amp; git push origin v&lt;version&gt;</code></pre>
       </div>
       <p>Lancé à la main sans étiquette (Actions → <strong>Publication</strong> → <strong>Run workflow</strong>), le workflow dépose les fichiers dans les <strong>Artifacts</strong> de l'exécution.</p>
     </section>
@@ -683,7 +660,7 @@ gh release upload v&lt;version&gt; Gna-&lt;version&gt;-android.apk</code></pre>
       <h3>Réduire la surface d'attaque</h3>
       <ul>
         <li>Si vous n'en avez pas besoin, coupez le copier-coller (<code>GNA_CLIPBOARD=false</code>) et le transfert de fichiers (<code>GNA_FILE_TRANSFER=false</code>). Ce sont deux voies de sortie possibles pour des données.</li>
-        <li>Gardez des durées de session courtes (<code>GNA_SESSION_TTL</code>, <code>GNA_IDLE_TIMEOUT</code>).</li>
+        <li>Gardez des durées de session courtes (<code>GNA_SESSION_TTL</code>, <code>GNA_IDLE_TIMEOUT</code>). Pour exiger le code TOTP à chaque déverrouillage : <code>GNA_MFA_REMEMBER=off</code>.</li>
       </ul>
     </section>
 
@@ -785,7 +762,7 @@ gh release upload v&lt;version&gt; Gna-&lt;version&gt;-android.apk</code></pre>
   <div class="wrap footer-in">
     <div class="brand">
       <img src="assets/gna-icone.svg" alt="" width="28" height="28">
-      <span>Gná <small data-version>v0.15.1</small></span>
+      <span>Gná <small data-version>v0.15.4</small></span>
     </div>
     <nav class="footer-links">
       <a href="index.html">Accueil</a>

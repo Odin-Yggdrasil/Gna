@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Gná — Bastion d'accès SSH, RDP et VNC</title>
-  <meta name="description" content="Gná est un bastion d'accès auto-hébergé : terminal SSH et bureaux RDP et VNC dans le navigateur, MFA obligatoire, sessions enregistrées et chiffrées, application Windows, Linux et Android.">
+  <meta name="description" content="Gná est un bastion d'accès auto-hébergé : terminal SSH et bureaux RDP et VNC dans le navigateur, MFA obligatoire, sessions enregistrées et chiffrées, application Windows et Linux.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0E1116">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -50,7 +50,7 @@
     <img class="hero-ring" src="assets/anneau-runes.svg" alt="" aria-hidden="true">
     <div class="wrap hero-in">
       <div class="hero-text">
-        <a class="pill" href="#feuille-de-route"><b data-version>v0.15.1</b> Liaisons avec Völund et Andvari, mot de passe sudo →</a>
+        <a class="pill" href="#feuille-de-route"><b data-version>v0.15.4</b> Logiciel libre (AGPL-3.0), verrouillage après inactivité →</a>
         <h1>Un seul passage vers <span class="accent">toutes vos machines</span>.</h1>
         <p class="lead">
           Gná ouvre vos terminaux SSH et vos bureaux RDP et VNC directement dans le navigateur.
@@ -116,7 +116,7 @@ active
         <div class="flow-node">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           <strong>Navigateur ou application</strong>
-          <span>Windows · Linux · Android</span>
+          <span>Windows · Linux</span>
         </div>
         <div class="flow-link"><span>HTTPS + MFA</span></div>
         <div class="flow-node flow-core">
@@ -266,8 +266,8 @@ active
         <li><b>Empreintes épinglées</b> : la clé d'hôte SSH et le certificat RDP sont vérifiés à l'ajout de la cible. S'ils changent, la connexion est bloquée.</li>
         <li><b>Identifiants côté serveur</b> : les mots de passe SSH, RDP et VNC sont chiffrés en AES-256-GCM. Le navigateur ne les voit jamais.</li>
         <li><b>Journal d'audit inaltérable</b> : un trigger PostgreSQL interdit toute modification ou suppression.</li>
-        <li><b>Sessions côté serveur</b> : seul le hash du jeton est stocké. La session expire après 12 h, ou après 30 min d'inactivité.</li>
-        <li><b>Verrouillage</b> après 5 échecs (15 min) et limitation de débit par IP.</li>
+        <li><b>Sessions côté serveur</b> : seul le hash du jeton est stocké. La session se verrouille après 30 min d'inactivité et expire après 12 h.</li>
+        <li><b>Compte bloqué</b> après 5 échecs (15 min) et limitation de débit par IP.</li>
         <li><b>HTTPS uniquement</b>, cookie <code>__Host-</code> <code>SameSite=Strict</code>, CSP stricte.</li>
         <li><b>Lecteur RDP cloisonné</b> : un dossier par session. Les chemins <code>..</code>, les liens symboliques et les flux NTFS sont refusés.</li>
         <li><b>Service durci</b> : utilisateur système dédié, sans privilèges, système de fichiers en lecture seule.</li>
@@ -282,15 +282,15 @@ active
       <div class="section-head">
         <p class="eyebrow">Télécharger</p>
         <h2>Le serveur en deux commandes, les applications en un clic</h2>
-        <p>Le serveur : un paquet .deb pour Debian 12+ ou Ubuntu 22.04+, avec PostgreSQL et un service systemd. Pas de conteneur. Les applications : Windows, Linux et Android.</p>
+        <p>Le serveur : un paquet .deb pour Debian 12+ ou Ubuntu 22.04+, avec PostgreSQL et un service systemd. Pas de conteneur. Les applications : Windows et Linux.</p>
       </div>
 
       <div class="split split-top">
         <div>
           <div class="code">
-            <button class="copy" type="button" data-copy="sudo apt install ./gna-server_0.15.1_amd64.deb&#10;sudo -u gna gna user add admin --admin">Copier</button>
+            <button class="copy" type="button" data-copy="sudo apt install ./gna-server_0.15.4_amd64.deb&#10;sudo -u gna gna user add admin --admin">Copier</button>
 <pre><code><span class="c"># installe aussi PostgreSQL si besoin</span>
-sudo apt install ./gna-server_0.15.1_amd64.deb
+sudo apt install ./gna-server_0.15.4_amd64.deb
 <span class="c"># premier administrateur</span>
 sudo -u gna gna user add admin --admin</code></pre>
           </div>
@@ -301,30 +301,25 @@ sudo -u gna gna user add admin --admin</code></pre>
 
         <div class="downloads">
           <!-- telechargement:fichier:debut -->
-          <a class="dl dl-main" href="telechargements/gna-server_0.15.1_amd64.deb" download>
+          <a class="dl dl-main" href="telechargements/gna-server_0.15.4_amd64.deb" download>
             <span class="dl-os">Serveur</span>
-            <span class="dl-file">gna-server_0.15.1_amd64.deb</span>
-            <span class="dl-meta">Debian 12+ / Ubuntu 22.04+ · amd64 · 5,5 Mo<span class="hash">SHA-256 ff399dd2ea653483ecb7b0d1da3d430d3bb6cf9ea18437b7af7c18d4002bd15f</span></span>
+            <span class="dl-file">gna-server_0.15.4_amd64.deb</span>
+            <span class="dl-meta">Debian 12+ / Ubuntu 22.04+ · amd64 · 5,5 Mo<span class="hash">SHA-256 d2bb14cc225e182a3d71d847c83fe7eda0fc28103d2d0a42fbb0a28ebdc160cd</span></span>
           </a>
-          <a class="dl" href="telechargements/Gna-0.13.0-windows-setup.exe" download>
+          <a class="dl" href="telechargements/Gna-0.15.4-windows-setup.exe" download>
             <span class="dl-os">Windows</span>
-            <span class="dl-file">Gna-0.13.0-windows-setup.exe</span>
-            <span class="dl-meta">Windows 10 / 11 · installeur · 1,6 Mo<span class="hash">SHA-256 4a56b5618873dd7815e7d4abbc761d96c0fe318a1594ae0a3a79f4f76f94184d</span></span>
+            <span class="dl-file">Gna-0.15.4-windows-setup.exe</span>
+            <span class="dl-meta">Windows 10 / 11 · installeur · 1,6 Mo<span class="hash">SHA-256 3de0b832d753214f9d299a8762727fd0d47cf4c6152e753c697a6609ac2d7ab2</span></span>
           </a>
-          <a class="dl" href="telechargements/Gna-0.13.0-android.apk" download>
-            <span class="dl-os">Android</span>
-            <span class="dl-file">Gna-0.13.0-android.apk</span>
-            <span class="dl-meta">Android 7+ · 15 Mo<span class="hash">SHA-256 0ab1abf5ee5b0d9a87c9ba416f6d6aa0cf281e5f8648ca85c31d0ff1e6f2cf32</span></span>
-          </a>
-          <a class="dl" href="telechargements/gna-app_0.14.0_amd64.deb" download>
+          <a class="dl" href="telechargements/gna-app_0.15.4_amd64.deb" download>
             <span class="dl-os">Linux</span>
-            <span class="dl-file">gna-app_0.14.0_amd64.deb</span>
-            <span class="dl-meta">Debian / Ubuntu · amd64 · 2,4 Mo<span class="hash">SHA-256 18a1e1264b89f5dc9ce25b39cb48a77af611f772fb037c38fea4691b91796750</span></span>
+            <span class="dl-file">gna-app_0.15.4_amd64.deb</span>
+            <span class="dl-meta">Debian / Ubuntu · amd64 · 2,4 Mo<span class="hash">SHA-256 30619635b03e67235e2f5898a51e45afed0df935bc71cc30db911e8e106791f1</span></span>
           </a>
-          <a class="dl" href="telechargements/Gna-0.13.0-x86_64.AppImage" download>
+          <a class="dl" href="telechargements/Gna-0.15.4-x86_64.AppImage" download>
             <span class="dl-os">Linux</span>
-            <span class="dl-file">Gna-0.13.0-x86_64.AppImage</span>
-            <span class="dl-meta">Autres distributions · x86-64 · 77 Mo<span class="hash">SHA-256 8f1571c41d0e6a1046cb140075ffc50d74b330e2382013c07a67b0307bacb076</span></span>
+            <span class="dl-file">Gna-0.15.4-x86_64.AppImage</span>
+            <span class="dl-meta">Autres distributions · x86-64 · 77 Mo<span class="hash">SHA-256 26c46658f5c9ca3d48f434a196680e0b60d6fd15ad54337a7e0d62a325527a5f</span></span>
           </a>
           <p class="dl-sums"><a href="telechargements/SHA256SUMS" download>SHA256SUMS</a> · <a href="docs.html#verifier">Vérifier un téléchargement</a> · <a href="docs.html#installer-app">Installer l'application</a></p>
           <!-- telechargement:fichier:fin -->
@@ -373,7 +368,7 @@ sudo -u gna gna user add admin --admin</code></pre>
         <li><span>3</span><b>Bureau à distance VNC</b></li>
         <li><span>4</span><b>Droits par utilisateur et par groupe</b></li>
         <li><span>5</span><b>Enregistrement et relecture des sessions</b></li>
-        <li><span>6</span><b>Application Windows, Linux et Android</b></li>
+        <li><span>6</span><b>Application Windows et Linux</b></li>
         <li><span>7</span><b>Bureau à distance RDP (IronRDP)</b></li>
         <li><span>8</span><b>Copier-coller, redimensionnement, fichiers, touches</b></li>
         <li><span>9</span><b>Paquet Debian, fichiers SFTP, logo</b></li>
@@ -382,7 +377,7 @@ sudo -u gna gna user add admin --admin</code></pre>
         <li><span>12</span><b>Dossiers, bibliothèque de commandes, espaces de travail</b></li>
         <li><span>13</span><b>Thèmes, application Linux à jour</b></li>
         <li><span>14</span><b>Charte commune, jetons d'accès, liens directs</b></li>
-        <li class="last"><span>15</span><b>Liaisons Völund et Andvari, mot de passe sudo</b><small data-version>v0.15.1 · dernière version</small></li>
+        <li class="last"><span>15</span><b>Liaisons Völund et Andvari, mot de passe sudo, verrouillage après inactivité, licence libre</b><small data-version>v0.15.4 · dernière version</small></li>
       </ol>
     </div>
   </section>
@@ -393,7 +388,7 @@ sudo -u gna gna user add admin --admin</code></pre>
   <div class="wrap footer-in">
     <div class="brand">
       <img src="assets/gna-icone.svg" alt="" width="28" height="28">
-      <span>Gná <small data-version>v0.15.1</small></span>
+      <span>Gná <small data-version>v0.15.4</small></span>
     </div>
     <nav class="footer-links">
       <a href="docs.html">Documentation</a>

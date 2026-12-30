@@ -5,7 +5,7 @@ Contrairement à Saga, Andvari et Völund, les pages de Gná sont écrites à la
 ne régénère pas la documentation, il y reporte seulement les versions et les empreintes.
 
 - telechargements/ : dernier fichier de chaque sorte (serveur, application Linux .deb et
-  AppImage, Windows, Android) pris dans clients/installateurs/, et SHA256SUMS. Ouvert par
+  AppImage, Windows) pris dans clients/installateurs/, et SHA256SUMS. Ouvert par
   défaut, comme jusqu'ici ; GNA_SITE_TELECHARGEMENT=0 le ferme (dossier vidé, « bientôt
   disponible » sur la page) ;
 - index.html : bloc de téléchargement (nom, taille, SHA-256) et numéros de version ;
@@ -30,7 +30,6 @@ TELECHARGEMENT = os.environ.get("GNA_SITE_TELECHARGEMENT", "1") != "0"
 KINDS = [
     ("server", "gna-server_*_amd64.deb", "Serveur", "Debian 12+ / Ubuntu 22.04+ · amd64", r"gna-server_\d+\.\d+\.\d+_amd64\.deb"),
     ("windows", "Gna-*-windows-setup.exe", "Windows", "Windows 10 / 11 · installeur", r"Gna-\d+\.\d+\.\d+-windows-setup\.exe"),
-    ("android", "Gna-*-android.apk", "Android", "Android 7+", r"Gna-\d+\.\d+\.\d+-android\.apk"),
     ("linux-deb", "gna-app_*_amd64.deb", "Linux", "Debian / Ubuntu · amd64", r"gna-app_\d+\.\d+\.\d+_amd64\.deb"),
     ("appimage", "Gna-*-x86_64.AppImage", "Linux", "Autres distributions · x86-64", r"Gna-\d+\.\d+\.\d+-x86_64\.AppImage"),
 ]

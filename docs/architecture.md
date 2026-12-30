@@ -70,7 +70,7 @@ flash au chargement. Terminaux et bureaux à distance suivent le thème (`--term
 
 ## Application (`clients/app`)
 
-Tauri 2 pour Windows, Linux et Android. Les moteurs web intégrés refusent les certificats
+Tauri 2 pour Windows et Linux. Les moteurs web intégrés refusent les certificats
 auto-signés : l'application démarre un **relais local** (`relay/`, Rust) sur `127.0.0.1` qui
 transmet tout au serveur en HTTPS avec le **certificat épinglé** (empreinte validée au premier
 lancement, connexion bloquée s'il change). L'écran local (`ui/`) reprend la carte de connexion

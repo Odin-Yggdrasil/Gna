@@ -1,7 +1,6 @@
 # Publication d'une version de Gná : serveur (.deb), application Linux (.deb, AppImage) et
 # Windows (installeur .exe), puis création de la « Release » GitHub.
-# L'APK Android est compilé et signé en local (clients/app/scripts/build-android.sh), puis ajouté
-# à la Release : gh release upload v<version> Gna-<version>-android.apk
+# L'application Android n'est plus distribuée (code conservé dans clients/app).
 #
 # Déclenchement :
 #   - en poussant une étiquette de version :  git tag v0.13.0 && git push origin v0.13.0

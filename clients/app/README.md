@@ -55,7 +55,7 @@ Résultat : `src-tauri/target/x86_64-pc-windows-gnu/release/bundle/nsis/Gná_<ve
 
 ### Toutes les versions + publication (GitHub Actions)
 
-Le fichier `.github/workflows/release.yml` compile **le serveur et les applications Linux et Windows** sur GitHub, puis publie une **Release** avec leurs fichiers d'installation (l'APK Android y est ajouté ensuite, voir ci-dessous) :
+Le fichier `.github/workflows/release.yml` compile **le serveur et les applications Linux et Windows** sur GitHub, puis publie une **Release** avec leurs fichiers d'installation :
 
 ```bash
 # mettre à jour VERSION, clients/app/package.json et clients/app/src-tauri/tauri.conf.json, puis :
@@ -66,7 +66,9 @@ Sans étiquette (Actions → **Publication** → **Run workflow**), les fichiers
 
 ### Android (sur ta machine)
 
-L'APK est compilé et signé en local, puis ajouté à la Release. Préparation (une seule fois, Debian/Ubuntu) :
+> L'application Android n'est plus distribuée. Ces étapes restent utiles pour la compiler soi-même.
+
+L'APK est compilé et signé en local. Préparation (une seule fois, Debian/Ubuntu) :
 
 ```bash
 sudo apt install openjdk-17-jdk unzip
@@ -83,7 +85,6 @@ Compilation :
 ```bash
 cd clients/app && npm ci
 GNA_KEYSTORE=~/chemin/gna-android.jks ./scripts/build-android.sh     # le mot de passe est demandé
-gh release upload v0.13.0 ../installateurs/Gna-0.13.0-android.apk                     # ou dépôt manuel sur la page de la Release
 ```
 
 La clé `gna-android.jks` est à conserver précieusement : sans elle, impossible de publier une mise à jour qui s'installe par-dessus l'ancienne version. Le script `scripts/android-patch.sh` (lancé automatiquement) autorise le HTTP en clair **uniquement** vers `127.0.0.1`, installe les icônes et confie les téléchargements au gestionnaire de téléchargements d'Android (dossier « Download »).

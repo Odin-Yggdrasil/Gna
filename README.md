@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <b>Bastion d'accès SSH, VNC et RDP</b>, depuis le navigateur ou l'application Windows, Linux et Android.<br>
+  <b>Bastion d'accès SSH, VNC et RDP</b>, depuis le navigateur ou l'application Windows et Linux.<br>
   Installation native (paquet .deb + systemd), sans Docker.
 </p>
 
@@ -31,7 +31,6 @@ Les fichiers d'installation de chaque version sont dans les [**Releases**](../..
 | `gna-server_<version>_amd64.deb` | le **serveur** (Debian 12+, Ubuntu 22.04+) |
 | `gna-app_<version>_amd64.deb` / `Gna-<version>-x86_64.AppImage` | l'application **Linux** |
 | `Gna-<version>-windows-setup.exe` | l'application **Windows** 10/11 |
-| `Gna-<version>-android.apk` | l'application **Android** 7+ |
 
 ## Fonctionnalités
 
@@ -41,7 +40,7 @@ Les fichiers d'installation de chaque version sont dans les [**Releases**](../..
 | **Sécurité** | Mot de passe + MFA (TOTP), droits par utilisateur et par groupe, empreintes des machines vérifiées, secrets chiffrés, journal d'audit |
 | **Sessions** | Plusieurs sessions en onglets ou en **mosaïque**, saisie synchronisée sur plusieurs terminaux, enregistrement et relecture |
 | **Confort** | Copier-coller direct (Ctrl+Maj+C dans les terminaux), redimensionnement automatique, touches spéciales, bibliothèque de commandes, espaces de travail, favoris, dossiers, 9 thèmes communs avec Saga et Andvari |
-| **Application** | Windows, Linux et Android (Tauri), certificat du serveur épinglé |
+| **Application** | Windows et Linux (Tauri), certificat du serveur épinglé |
 | **Installation** | Paquet .deb (PostgreSQL, service systemd, configuration créés automatiquement) |
 
 <table>
