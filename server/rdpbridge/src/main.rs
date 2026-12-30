@@ -26,6 +26,7 @@ use ironrdp::connector::{self, ClientConnector, ConnectionResult, Credentials, S
 use ironrdp::displaycontrol::client::DisplayControlClient;
 use ironrdp::dvc::DrdynvcClient;
 use ironrdp::rdpdr::Rdpdr;
+use ironrdp::rdpsnd::client::{NoopRdpsndBackend, Rdpsnd};
 use ironrdp::input::{Database, MouseButton, MousePosition, Operation, WheelRotations};
 use ironrdp::pdu::gcc::KeyboardType;
 use ironrdp::pdu::rdp::capability_sets::MajorPlatformType;
@@ -301,6 +302,9 @@ async fn connect(
     }
     if let Some(dir) = p.drive_dir.as_deref().filter(|d| !d.is_empty()) {
         let backend = drive::Drive::new(dir.into(), p.drive_max_mb.max(1) * 1024 * 1024);
+        // Windows n'ouvre le lecteur partagé que si le canal audio est aussi annoncé (xrdp s'en
+        // passe). Canal muet : aucun son n'est demandé ni transmis.
+        connector.attach_static_channel(Rdpsnd::new(Box::new(NoopRdpsndBackend)));
         connector.attach_static_channel(Rdpdr::new(Box::new(backend), "GNA".into()).with_drives(Some(vec![(1, "Gna".into())])));
     }
 

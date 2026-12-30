@@ -9,7 +9,7 @@ description = "Passerelle RDP → VNC de Gná (IronRDP) : les identifiants reste
 publish = false
 
 [dependencies]
-ironrdp = { version = "0.17", features = ["connector", "session", "graphics", "input", "pdu", "svc", "core", "cliprdr", "rdpdr", "dvc", "displaycontrol"] }
+ironrdp = { version = "0.17", features = ["connector", "session", "graphics", "input", "pdu", "svc", "core", "cliprdr", "rdpdr", "rdpsnd", "dvc", "displaycontrol"] }
 libc = "0.2"
 ironrdp-tokio = "0.10"
 sspi = "*"
